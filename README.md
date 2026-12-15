@@ -1,39 +1,68 @@
 # E-Commerce Management REST API
 
-A backend REST API built with Node.js, Express.js and MongoDB for an e-commerce system.
+A REST API developed using **Node.js, Express.js, and MongoDB** to manage products, shopping carts, and customer orders.
 
-## Modules
-1. **Product Management** – create, read, update and delete products.
-2. **Shopping Cart Management** – view a cart, add items, update quantities, remove items and clear a cart.
-3. **Order Management** – place an order from a cart, view orders and update order status.
+## Features
 
-## Requirements
-- Node.js and npm
-- MongoDB Atlas account or local MongoDB
+- Product Management – Add, view, update, and delete products.
+- Shopping Cart – Add items, update quantities, remove items, and clear cart.
+- Order Management – Place orders, calculate totals, manage stock, and update order status.
+
+## Technologies Used
+
+- Node.js and Express.js
+- MongoDB and Mongoose
+- Thunder Client
+- Git and GitHub
 - VS Code
-- Thunder Client (for API testing)
 
-## Setup
-1. Open this folder in VS Code.
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Copy `.env.example` to `.env`.
-4. Put your MongoDB connection string in `.env`:
-   ```env
-   PORT=5000
-   MONGO_URI=your_mongodb_connection_string
-   ```
-5. Start the development server:
-   ```bash
-   npm run dev
-   ```
-6. Open `http://localhost:5000/`.
+## Project Structure
+
+```text
+Ecommerce-Management-API/
+├── config/
+├── models/
+│   ├── Product.js
+│   ├── Cart.js
+│   └── Order.js
+├── routes/
+│   ├── productRoutes.js
+│   ├── cartRoutes.js
+│   └── orderRoutes.js
+├── screenshots/
+├── server.js
+├── package.json
+├── .env.example
+└── README.md
+```
+
+## Installation and Setup
+
+**1. Install dependencies**
+
+```bash
+npm install
+```
+
+**2. Create a `.env` file**
+
+```env
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+```
+
+**3. Start the server**
+
+```bash
+npm run dev
+```
+
+API Base URL: `http://localhost:5000`
 
 ## API Endpoints
 
 ### Product Management
+
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | `/api/products` | Add product |
@@ -42,77 +71,109 @@ A backend REST API built with Node.js, Express.js and MongoDB for an e-commerce 
 | PUT | `/api/products/:id` | Update product |
 | DELETE | `/api/products/:id` | Delete product |
 
-Example product JSON:
-```json
-{
-  "productName": "Laptop",
-  "category": "Electronics",
-  "price": 55000,
-  "stock": 10,
-  "description": "Core i5 Laptop"
-}
-```
-
 ### Shopping Cart Management
-Use a simple `userId` string to identify a user's cart (authentication is not included).
+
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/cart/:userId` | View cart |
-| POST | `/api/cart/:userId/items` | Add item to cart |
-| PUT | `/api/cart/:userId/items/:productId` | Update item quantity |
+| POST | `/api/cart/:userId/items` | Add item |
+| PUT | `/api/cart/:userId/items/:productId` | Update quantity |
 | DELETE | `/api/cart/:userId/items/:productId` | Remove item |
 | DELETE | `/api/cart/:userId` | Clear cart |
 
-Add item JSON:
-```json
-{
-  "productId": "PRODUCT_MONGODB_ID",
-  "quantity": 2
-}
-```
-
 ### Order Management
+
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/orders` | Place order from cart |
+| POST | `/api/orders` | Place order |
 | GET | `/api/orders` | Get all orders |
 | GET | `/api/orders/:id` | Get order by ID |
 | PUT | `/api/orders/:id/status` | Update order status |
 
-Place order JSON:
-```json
-{
-  "userId": "user1"
-}
-```
+## API Testing Screenshots
 
-Update status JSON:
-```json
-{
-  "status": "Processing"
-}
-```
+All API endpoints were tested using **Thunder Client**.
 
-Allowed statuses: `Pending`, `Processing`, `Shipped`, `Delivered`, `Cancelled`.
+### 1. Product Management
 
-## Suggested testing sequence
-1. Create a product and copy its `_id`.
-2. View all products and view the product by ID.
-3. Update the product and test invalid price/stock values.
-4. Add the product to a cart using `user1` as the user ID.
-5. View the cart, update quantity, remove an item, or clear the cart.
-6. Add an item to the cart again and place an order.
-7. View all orders, view one order by ID, and update its status.
+**POST – Add Product**
 
-## HTTP status codes
-- `200` – successful read/update/delete.
-- `201` – resource created.
-- `400` – invalid input or invalid ID.
-- `404` – requested resource not found.
-- `500` – unexpected server error.
+![Add Product](screenshots/01-POST-Add-Product.png)
+
+**GET – All Products**
+
+![All Products](screenshots/02-GET-All-Products.png)
+
+**GET – Product by ID**
+
+![Product by ID](screenshots/03-GET-Product-By-ID.png)
+
+**PUT – Update Product**
+
+![Update Product](screenshots/04-PUT-Update-Product.png)
+
+**DELETE – Delete Product**
+
+![Delete Product](screenshots/05-DELETE-Product.png)
+
+### 2. Shopping Cart Management
+
+**POST – Add Cart Item**
+
+![Add Cart Item](screenshots/06-POST-Add-Cart-Item.png)
+
+**GET – View Cart**
+
+![View Cart](screenshots/07-GET-View-Cart.png)
+
+**PUT – Update Cart Quantity**
+
+![Update Cart Quantity](screenshots/08-PUT-Update-Cart-Quantity.png)
+
+**DELETE – Remove Cart Item**
+
+![Remove Cart Item](screenshots/09-DELETE-Remove-Cart-Item.png)
+
+**DELETE – Clear Cart**
+
+![Clear Cart](screenshots/10-DELETE-Clear-Cart.png)
+
+### 3. Order Management
+
+**POST – Create Order**
+
+![Create Order](screenshots/11-POST-Create-Order.png)
+
+**GET – All Orders**
+
+![All Orders](screenshots/12-GET-All-Orders.png)
+
+**GET – Order by ID**
+
+![Order by ID](screenshots/13-GET-Order-By-ID.png)
+
+**PUT – Update Order Status**
+
+![Update Order Status](screenshots/14-PUT-Update-Order-Status.png)
+
+## HTTP Status Codes
+
+| Code | Description |
+|---|---|
+| 200 | Successful request |
+| 201 | Resource created |
+| 400 | Invalid request |
+| 404 | Resource not found |
+| 500 | Internal server error |
 
 ## Notes
-- This is an educational practical project, not a production-ready commerce platform.
-- User IDs are plain strings; there is no login/authentication system.
-- The cart and order workflows are a reasonable implementation baseline. If the assessment sheet specifies different Module 2 or Order Management fields/endpoints, adapt these routes to match the sheet exactly.
-- Never commit `.env` or share database credentials.
+
+- Authentication is not implemented; carts use a simple `userId`.
+- Never commit `.env` or expose database credentials.
+
+## Submitted By
+
+Name: Anuj Yadav
+Section: CSE-15
+Course: B.Tech – Computer Science and Engineering
+College: ABES Engineering College
