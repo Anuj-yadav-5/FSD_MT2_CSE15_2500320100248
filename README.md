@@ -173,7 +173,7 @@ All API endpoints were tested using **Thunder Client**.
 
 ## Submitted By
 
-Name: Anuj Yadav
-Section: CSE-15
-Course: B.Tech – Computer Science and Engineering
-College: ABES Engineering College
+- Name: Anuj Yadav
+- Section: CSE-15
+- Course: B.Tech – Computer Science and Engineering
+- College: ABES Engineering College
